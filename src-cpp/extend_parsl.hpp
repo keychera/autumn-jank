@@ -4,7 +4,7 @@
 #include <vector>
 
 // parsl -> SDL
-static std::vector<SDL_Vertex>
+inline std::vector<SDL_Vertex>
 parsl_mesh_to_SDL_Vertices(const parsl_mesh *mesh) {
   std::vector<SDL_Vertex> sdl_vertices(mesh->num_vertices);
 
@@ -18,7 +18,7 @@ parsl_mesh_to_SDL_Vertices(const parsl_mesh *mesh) {
   return sdl_vertices;
 }
 
-static std::vector<int> parsl_mesh_to_indices(const parsl_mesh *mesh) {
+inline std::vector<int> parsl_mesh_to_indices(const parsl_mesh *mesh) {
   int num_indices = mesh->num_triangles * 3;
   std::vector<int> sdl_indices(num_indices);
 
@@ -29,10 +29,9 @@ static std::vector<int> parsl_mesh_to_indices(const parsl_mesh *mesh) {
 }
 
 // https://prideout.net/blog/par_streamlines/#basic-usage
-inline parsl_position square_vertices[] = {
-    {50, 150}, {200, 100}, {400, 200}, {400, 100}};
+inline parsl_position square_vertices[]{{50, 150}, {200, 100}, {400, 200}, {400, 100}};
 
-inline uint16_t spine_lengths[] = {4};
+inline uint16_t spine_lengths[]{4};
 
 inline parsl_context *create_sl_context(float thickness) {
   parsl_context *sl_context = parsl_create_context({.thickness = thickness});
